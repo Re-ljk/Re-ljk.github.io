@@ -1,6 +1,7 @@
 ---
-title: 算法题记录1129
+title: leecode 42 接雨水
 date: 2026-11-29 00:00:00
+permalink: 2026/11/29/算法题记录1129/
 index_img: /2026/11/29/算法题记录1129/rainwatertrap.png
 summary: LeetCode 42「接雨水」的双指针解法，每轮结算一端的积水量。
 tags:
