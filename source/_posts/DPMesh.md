@@ -1,6 +1,6 @@
 ---
 title: 论文阅读笔记——DPMesh:Exploiting Diffusion Prior for Occluded Human Mesh Recovery
-index_img: https://rammusleo.github.io/dpmesh-proj/static/images/pipeline.png
+index_img: /2025/05/06/DPMesh/1.jpg
 mathjax: true
 date: 2025-05-06 22:20:35
 post_asset_folder: true
