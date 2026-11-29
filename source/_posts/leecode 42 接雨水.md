@@ -43,27 +43,26 @@ height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]
 ## 代码
 
 ```python
-class Solution:
-    def trap(self, height: list[int]) -> int:
-        l, r = 0, len(height) - 1
-        # 记录左右两侧已处理过的最高柱。
-        l_max = r_max = 0
-        res = 0
+def trap(height: list[int]) -> int:
+    l, r = 0, len(height) - 1
+    # 记录左右两侧已处理过的最高柱。
+    l_max = r_max = 0
+    res = 0
 
-        # 两指针指向同一根柱子时，这根柱子仍需处理。
-        while l <= r:
-            if l_max <= r_max:
-                # 先把当前柱子计入左侧最高值，再计算这一格的积水量。
-                l_max = max(l_max, height[l])
-                res += l_max - height[l]
-                l += 1
-            else:
-                # 右端同理，结算当前格后左移右指针。
-                r_max = max(r_max, height[r])
-                res += r_max - height[r]
-                r -= 1
+    # 两指针指向同一根柱子时，这根柱子仍需处理。
+    while l <= r:
+        if l_max <= r_max:
+            # 先把当前柱子计入左侧最高值，再计算这一格的积水量。
+            l_max = max(l_max, height[l])
+            res += l_max - height[l]
+            l += 1
+        else:
+            # 右端同理，结算当前格后左移右指针。
+            r_max = max(r_max, height[r])
+            res += r_max - height[r]
+            r -= 1
 
-        return res
+    return res
 ```
 
 **复杂度**　时间 `O(n)`，额外空间 `O(1)`。
