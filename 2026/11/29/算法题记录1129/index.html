@@ -21,14 +21,14 @@
   
     <meta name="description" content="题目描述 给定柱高数组 height，每根柱子宽度为 1，返回下雨后柱子之间能存下的水量。LeetCode 42 · 接雨水">
 <meta property="og:type" content="article">
-<meta property="og:title" content="算法题记录1129">
+<meta property="og:title" content="leecode 42 接雨水">
 <meta property="og:url" content="https://www.leejk-magic.top/2026/11/29/%E7%AE%97%E6%B3%95%E9%A2%98%E8%AE%B0%E5%BD%951129/index.html">
 <meta property="og:site_name" content="Jiankuanli&#39;s Blog">
 <meta property="og:description" content="题目描述 给定柱高数组 height，每根柱子宽度为 1，返回下雨后柱子之间能存下的水量。LeetCode 42 · 接雨水">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.leejk-magic.top/2026/11/29/%E7%AE%97%E6%B3%95%E9%A2%98%E8%AE%B0%E5%BD%951129/rainwatertrap.png">
 <meta property="article:published_time" content="2026-11-29T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-29T14:34:56.002Z">
+<meta property="article:modified_time" content="2026-11-29T15:54:30.603Z">
 <meta property="article:author" content="Jiankuanli">
 <meta property="article:tag" content="LeetCode">
 <meta property="article:tag" content="数组">
@@ -41,7 +41,7 @@
     <meta name="referrer" content="no-referrer-when-downgrade">
   
   
-  <title>算法题记录1129 - Jiankuanli&#39;s Blog</title>
+  <title>leecode 42 接雨水 - Jiankuanli&#39;s Blog</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -229,7 +229,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="算法题记录1129"></span>
+            <span id="subtitle" data-typed-text="leecode 42 接雨水"></span>
           
         </div>
 
@@ -252,7 +252,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          673 字
+          770 字
         
       </span>
     
@@ -263,7 +263,7 @@
         
         
         
-          6 分钟
+          7 分钟
         
       </span>
     
@@ -309,7 +309,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">算法题记录1129</h1>
+            <h1 id="seo-header">leecode 42 接雨水</h1>
             
               <p id="updated-time" class="note note-info" style="">
                 
@@ -331,13 +331,13 @@
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">6<br></code></pre></td></tr></table></figure>
 <h2 id="解题思路">解题思路</h2>
 <p>一格的积水量等于<strong>两侧最高柱的较小值减去当前柱高</strong>，计算左右最高值时都包含当前柱子。</p>
-<p>用 <code>l</code>、<code>r</code> 从两端向中间扫描，<code>l_max</code>、<code>r_max</code> 分别记录两侧已经扫过的最高柱。每轮比较这两个值，再决定处理哪一端。</p>
+<p>使用<strong>双指针</strong>，让 <code>l</code>、<code>r</code> 从数组两端向中间移动。<code>l_max</code>、<code>r_max</code> 分别记录左右两侧已扫过的最高柱，每轮先处理已知最高柱较矮的一侧。</p>
 <ul>
 <li><code>l_max &lt;= r_max</code> 时处理左端。如果 <code>height[l] &lt; l_max</code>，右侧已扫到的柱子足够高，这一格的水位就是 <code>l_max</code>。如果 <code>height[l] &gt;= l_max</code>，这一格积水为 <code>0</code>。两种情况都可以先更新 <code>l_max</code>，再累加 <code>l_max - height[l]</code>，最后右移 <code>l</code>。</li>
 <li><code>l_max &gt; r_max</code> 时对称地处理右端，更新 <code>r_max</code>，累加 <code>r_max - height[r]</code> 后左移 <code>r</code>。</li>
 </ul>
 <h2 id="代码">代码</h2>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:<br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">trap</span>(<span class="hljs-params">self, height: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:<br>        l, r = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(height) - <span class="hljs-number">1</span><br>        l_max = r_max = <span class="hljs-number">0</span><br>        res = <span class="hljs-number">0</span><br><br>        <span class="hljs-keyword">while</span> l &lt;= r:<br>            <span class="hljs-keyword">if</span> l_max &lt;= r_max:<br>                l_max = <span class="hljs-built_in">max</span>(l_max, height[l])<br>                res += l_max - height[l]<br>                l += <span class="hljs-number">1</span><br>            <span class="hljs-keyword">else</span>:<br>                r_max = <span class="hljs-built_in">max</span>(r_max, height[r])<br>                res += r_max - height[r]<br>                r -= <span class="hljs-number">1</span><br><br>        <span class="hljs-keyword">return</span> res<br></code></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:<br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">trap</span>(<span class="hljs-params">self, height: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:<br>        l, r = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(height) - <span class="hljs-number">1</span><br>        <span class="hljs-comment"># 记录左右两侧已处理过的最高柱。</span><br>        l_max = r_max = <span class="hljs-number">0</span><br>        res = <span class="hljs-number">0</span><br><br>        <span class="hljs-comment"># 两指针指向同一根柱子时，这根柱子仍需处理。</span><br>        <span class="hljs-keyword">while</span> l &lt;= r:<br>            <span class="hljs-keyword">if</span> l_max &lt;= r_max:<br>                <span class="hljs-comment"># 先把当前柱子计入左侧最高值，再计算这一格的积水量。</span><br>                l_max = <span class="hljs-built_in">max</span>(l_max, height[l])<br>                res += l_max - height[l]<br>                l += <span class="hljs-number">1</span><br>            <span class="hljs-keyword">else</span>:<br>                <span class="hljs-comment"># 右端同理，结算当前格后左移右指针。</span><br>                r_max = <span class="hljs-built_in">max</span>(r_max, height[r])<br>                res += r_max - height[r]<br>                r -= <span class="hljs-number">1</span><br><br>        <span class="hljs-keyword">return</span> res<br></code></pre></td></tr></table></figure>
 <p><strong>复杂度</strong>　时间 <code>O(n)</code>，额外空间 <code>O(1)</code>。</p>
 
                 
@@ -390,7 +390,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>算法题记录1129</div>
+      <div>leecode 42 接雨水</div>
       <div>https://www.leejk-magic.top/2026/11/29/算法题记录1129/</div>
     </div>
     <div class="license-meta">
